@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Marque &amp; Reprisal</title></head>
+<body>
+<script type="module">
+// Trade Ledger loader for the Mods menu. The pack carries none of the game's own files: this page reads
+// the installed game's page and code at launch, puts the Trade Ledger in front of the code, and starts it.
+// So the pack keeps working after game updates, as long as the game still has what the mod hooks into.
+// If anything is missing, the game starts on its own and says the Trade Ledger needs an update.
+const at = path => new URL(path, location.href).href;
+const read = async path => {
+  const r = await fetch(at(path), { cache: "no-store" });
+  if (!r.ok) throw new Error(`${path}: ${r.status}`);
+  return r.text();
+};
+const BUNDLE = at("src/bootstrap.js");
+
+function notice(text) {
+  const show = () => {
+    const box = document.createElement("div");
+    box.textContent = text;
+    box.style.cssText = "position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:99999;max-width:min(560px,90vw);"
+      + "padding:10px 14px;background:#f3ead2;color:#2b2418;border:2px solid #6b5a3a;font:14px/1.4 system-ui,sans-serif;cursor:pointer";
+    box.title = "Click to close";
+    box.onclick = () => box.remove();
+    document.body.append(box);
+    setTimeout(() => box.remove(), 20000);
+  };
+  // after the game's loading screen has had a moment
+  setTimeout(show, 4000);
+}
+
+// the names a Trade Ledger hook needs, declared at the top level of the game's code
+function missingHooks(game, hooks) {
+  const declared = new Set();
+  for (const m of game.matchAll(/(?:function\*?|class|let|const|var)\s+([A-Za-z_$][\w$]*)/g)) declared.add(m[1]);
+  return hooks.filter(n => !declared.has(n) && !new RegExp(`[,;{]\\s*${n.replace(/\$/g, "\\$")}\\s*=`).test(game));
+}
+// The check takes most of a second, so a build that passed is remembered (by its revision and size).
+function checkedHooks(game, hooks, revision) {
+  const key = "trade-ledger-hooks-ok", id = `${revision}|${game.length}|${hooks.join(",")}`;
+  try { if (localStorage.getItem(key) === id) return []; } catch {}
+  const missing = missingHooks(game, hooks);
+  if (!missing.length) try { localStorage.setItem(key, id); } catch {}
+  return missing;
+}
+
+function start(code) {
+  const s = document.createElement("script");
+  s.type = "module";
+  s.textContent = code;
+  document.body.append(s);
+}
+
+let shown = false;
+try {
+  const [page, game, mod, hooks, edition] = await Promise.all([
+    read("index.html"), read("src/bootstrap.js"), read("trade-ledger/mod.js"), read("trade-ledger/hooks.json").then(JSON.parse),
+    read("src/buildEdition.js").catch(() => ""),
+  ]);
+  const revision = edition.match(/BUILD_REVISION = "([0-9a-f]+)"/)?.[1] ?? "unknown";
+  // the game's own page, without its script tag
+  const doc = new DOMParser().parseFromString(page, "text/html");
+  doc.querySelectorAll('script[src*="bootstrap.js"]').forEach(s => s.remove());
+  document.documentElement.lang = doc.documentElement.lang || "en";
+  document.head.replaceChildren(...[...doc.head.childNodes].map(n => document.importNode(n, true)));
+  document.body.replaceChildren(...[...doc.body.childNodes].map(n => document.importNode(n, true)));
+  shown = true;
+  // the game opens a conversion in a window of its own; name it for the mod
+  document.title = "Marque & Reprisal: Trade Ledger";
+
+  // Run as an inline script, the game's code no longer knows its own address, so give it back:
+  // import.meta.url, and the relative imports it makes.
+  let code = game.replaceAll("import.meta.url", JSON.stringify(BUNDLE))
+    .replace(/(\bfrom\s*|\bimport\s*\(\s*|\bimport\s*)(["'])(\.{1,2}\/[^"'\n]+)\2/g, (m, lead, q, path) => lead + JSON.stringify(new URL(path, BUNDLE).href));
+
+  const missing = game.startsWith("/* TRADE-LEDGER-MOD */") ? [] : checkedHooks(game, hooks, revision);
+  if (game.startsWith("/* TRADE-LEDGER-MOD */")) {
+    // the installed game was patched with the Trade Ledger already (build.mjs --patch)
+    console.log("[TradeLedger] the game already includes the Trade Ledger");
+  } else if (missing.length) {
+    console.warn("[TradeLedger] this game build lacks:", missing.join(", "));
+    notice("The Trade Ledger needs an update for this version of the game, so the game is running without it.");
+  } else {
+    // a mod that fails to start must not stop the game from starting
+    code = `try {\n${mod}\n} catch (e) { console.error("[TradeLedger] could not start", e); }\n;\n` + code;
+  }
+  start(code);
+} catch (e) {
+  console.error("[TradeLedger] loader failed, starting the game without the mod", e);
+  // the game's own page, served untouched from the installed game
+  if (!shown) location.replace(at("index.html"));
+  else {
+    const s = document.createElement("script");
+    s.type = "module";
+    s.src = BUNDLE;
+    document.body.append(s);
+    notice("The Trade Ledger could not start, so the game is running without it.");
+  }
+}
+</script>
+</body>
+</html>

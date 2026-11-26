@@ -1,0 +1,22 @@
+{
+  "name": "mnr-trade-ledger",
+  "version": "1.5.0",
+  "private": true,
+  "description": "Trade route ledger mod for Marque & Reprisal",
+  "type": "module",
+  "scripts": {
+    "install-pack": "node build.mjs",
+    "patch": "node build.mjs --patch",
+    "unpatch": "node build.mjs --unpatch",
+    "check": "node build.mjs --check",
+    "publish": "node publish.mjs"
+  },
+  "dependencies": {
+    "acorn": "^8.14.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sovdeeth/mnr-trade-ledger.git"
+  }
+}

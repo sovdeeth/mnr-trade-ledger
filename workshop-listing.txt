@@ -1,0 +1,63 @@
+[h1]Trade Ledger[/h1]
+
+This mod adds a captain's notebook of market news from around the world. It's populated by things your captain hears as they sail from port to port, and rumors other captains carry with them.
+I worked on this mod because I found the trading in the game rather limiting with the amount of information I could acquire, and thought that market info would be relatively known in other ports,
+though given the time period, very reliant on rumors from visiting merchants. So this mod has captains carry info from port to port and tries to somewhat realistically model
+how information might pass between ports and merchants, while not taking too much away from the gameplay or challenge of trading.
+
+[h2]About AI use[/h2]
+This mod was made with significant help from Claude. I am a relative novice with javascript, having not really used it since 2016, and I'm not invested in this game enough to learn it for this project.
+No AI-generated art, music or voice is used. I've written all the text you see in the mod, and designed the algorithms and rules around rumor propagation, but Claude did most of the actual code generation. 
+I've tried to make the code as lean and as high quality as I can, but my limited knowledge on the game's code and good javascript practices means I can't guarantee it's great.
+
+[h2]What it does[/h2]
+Adds a "Trade notebook" tab to the captain menu (top-right button, or press [b]T[/b]). It holds what your captain has actually heard about markets, and writes short trade briefs from it.
+Please note it is written in the game's accessible font, because I found the default font to be very hard to read in denser paragraphs that the notebook contains.
+
+[list]
+[*][b]Reckoning[/b]: This tab summarizes the best trades from the waters you are in, from other waters, for cargo already in your hold, and for a port you are already bound for. Each brief names where to buy the goods, which coast to sell along, and roughly what a load costs and earns. 
+I've deliberately obfuscated some of the information to avoid it being a "go here do this" guide, you still have to decide if it's worth it for you. In the same vein, I've not given the player access to a spreadsheet of info they know, as I think that would be too powerful and take away from the game.
+[*][b]Gossip heard[/b]: a dated log of the news you have gathered, mostly just for your own curiosity about how rumors are gathered.
+[*][b]Ports known[/b]: This lists every market you have word of, with how old the news is, any stand-out prices there, ships for sale at its shipyard, and its smith's specialty (if you've visited). You can search for things you're looking for.
+[/list]
+
+[img]https://raw.githubusercontent.com/sovdeeth/mnr-trade-ledger/main/screenshots/further-afield.png[/img]
+[img]https://raw.githubusercontent.com/sovdeeth/mnr-trade-ledger/main/screenshots/ports-known.png[/img]
+
+You only know what you have heard from port rumors and other captains, to avoid omniscience. 
+Ask for news at the market ("News"), at the inn ("Listen to sailors' talk", or "Buy a round" for 10 db), or from hailed ships ("Exchange trade news"). 
+You can also set your crew to gather some news in every port by themselves (Less news gathered, but automatic!). Your standing with a port's nation changes how much you hear.
+
+[img]https://raw.githubusercontent.com/sovdeeth/mnr-trade-ledger/main/screenshots/inn-round.png[/img]
+[img]https://raw.githubusercontent.com/sovdeeth/mnr-trade-ledger/main/screenshots/hail-reply.png[/img]
+
+The key can be changed under Options, Keyboard layout ("Trade notebook").
+
+[h2]How it works (for the curious)[/h2]
+Every port, NPC ship, land cart and inland town keeps the latest report it has heard about every other market. 
+When a ship docks or a cart reaches a town, the two swap news, and the newest report of each port wins. 
+So news really does travel along the game's own sea lanes and roads, albiet in a rather simulated manner.
+
+Within about 2,500 km sailors talk about everything in a market. Further away they only mention goods that would make money for captains where the news is told, 
+so in Marseille you may hear of pepper in Calicut but not about how fish is one dubloon more (joy!). 
+Great trading cities (based on the game's population figures) pass on far more news than fishing villages.
+
+A report stores stock levels and the port's purse, so that prices can be rebuilt from them with the game's own price curve, to avoid drastically overestimating profit by assuming no falloff. However, since this is a snapshot, old reports can be wrong as old news should be.
+
+The network updates every 2 seconds (about 1 ms each time) and saves to storage at most every 30 seconds.
+
+[h2]Known limits[/h2]
+[list]
+[*]Only one code mod at a time from the Mods menu, since the game doesn't have add-on hooks for code mods that i could find. The game runs code mods as "full conversions", and only one can run per session. It'd be nice to have some sort of game event lifecycle so that multiple mods could be run together in the future :)
+[*]The mod is tied to (roughly) the exact game build it was made for. It copies the existing game code and inserts itself beforehand, and checks if all the stuff it needs in there. That should survive most simple updates, I think. 
+I'm not sure how long I'll maintain this, but it's open source in case anyone wants to update or edit it themselves! (this also fits into above, it could be stable for many more versions if it only had to interact with an api vs completely edit the game code)
+[*]On a wide, short window the game only has room for its own 10 tabs in the Captain Menu. With this mod the tabs get a little shorter to fit. It'd be nice to have some more standard way of adding to this menu.
+[*][b]English only[/b] for now. Feel free to make your own versions :)
+[/list]
+
+[h2]Without the Mods menu[/h2]
+If you would rather keep your normal saves and achievements, or combine this with other code mods, the source includes a small script that patches the installed game directly and can undo itself. It only adds or removes its own block, so changes other patchers made are kept. A Steam update or "Verify integrity of game files" removes it, so you'll have to run it again afterwards. See [url=https://github.com/sovdeeth/mnr-trade-ledger]the source page[/url] for instructions (needs Node.js 18 or later).
+
+[h2]Feedback[/h2]
+Bug reports and balance or feature suggestions are welcome in the comments, though I make no guarantees on any of it. Please mention your game build (on the Mods page) and what you were doing.
+I've been playing with it and tweaking as I play to fit my preferences, but if you think it could be tweaked/improved please let me know, I'll take it into account!
