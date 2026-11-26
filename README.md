@@ -33,16 +33,6 @@ When the news you're told opens up a good new trade, whoever told you says so ("
 
 ![The market's News button, after the merchant's own trade advice](screenshots/market-news.png)
 
-### A bit more detail
-
-These are the numbers behind the notebook, if you want them.
-
-- **Briefs.** Buying and selling are both priced unit by unit, the way the game's market screens do it. Each unit must still sell for a tenth over what it cost, as a cushion against old news, and trades worth less than 10 doubloons aren't shown. A brief is tagged a **Common** (under 150 doubloons), **Uncommon** (150 to 400) or **Rare opportunity** (400 or more). Amounts are loose on purpose: one, a couple (2 to 3), a few (4 to 5), a handful (6 to 10), a dozen (11 to 16), one to two dozen (17 to 25), a few dozen (more). Smuggling and stale news are warned of.
-- **Chart buttons.** **Show <port> on chart** opens the Captain's Chart on that port. **Mark <port> to buy/sell** places one of the game's own chart pins ("Rouen: buy sailcloth"), which you remove like any other pin.
-- **Pinned reckonings.** **Pin this reckoning** keeps a brief as it was written, so you can steer by it while the trade is under way. Up to 12 sit at the top of the Reckoning page.
-- **Bound for.** Pick a port from your chart's waypoints (your own pins, trade marks, price tips and quest destinations). There's no free search, so it can't be used to hunt for the best destination. It gives trades from your waters to those around that port, what they'd pay for your cargo, and a couple of trades for the way back.
-- **Asking.** Each place can be asked once per port visit, and each ask gives a random share of what the port or ship knows, favouring fresh news, nearby ports and news you haven't heard. Your standing scales it from a quarter at Hostile to 1.6 times at Trusted. **News per ask** on the Gossip page (Sparse, Normal, Generous) sets the overall pace, and **Forget news older than 30 days** clears old reports and gossip. When you ask, you share your own news too.
-
 ## How it works (for the curious)
 
 Every port, NPC ship, land cart and inland town keeps the latest report it has heard about every other market. When a ship docks or a cart reaches a town, the two swap news, and the newest report of each port wins. So news really does travel along the game's own sea lanes and roads, albeit in a rather simulated manner.
