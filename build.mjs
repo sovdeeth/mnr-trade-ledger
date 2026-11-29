@@ -46,7 +46,7 @@ const REQUIRED = [
   // asking for news in port, standing
   "portDialogueView", "selectPortDialogueAction", "marketModeOptions", "factionReputation", "tradeReputationFactionId", "recordLedgerEntry",
   // a wider market News button
-  "MARKET_HELP_BUTTON_WIDTH", "MARKET_UTILITY_SPAN", "MARKET_PRICE_BUTTON_WIDTH", "MARKET_HEADER_GAP", "MARKET_HEADER_WIDTH", "MARKET_MODE_SWITCH_WIDTH",
+  "MARKET_HELP_BUTTON_WIDTH", "MARKET_UTILITY_SPAN", "MARKET_PRICE_BUTTON_WIDTH", "MARKET_HEADER_GAP",
   // ports page: smiths and shipyards
   "worldEconomyHasShipyardPort", "shipyardListings", "shipyardAtPort", "equipmentSpecialistAtPort", "EQUIPMENT_STOCK_CANNON", "EQUIPMENT_STOCK_FISHING_NET", "EQUIPMENT_STOCK_WHALE_HARPOON",
   // notebook tab in the captain menu
@@ -61,6 +61,9 @@ const REQUIRED = [
 const EXTRAS = {
   "sail-keys": { file: "sailKeys.js", required: ["keyActionForEvent", "keyBindings", "KEY_ACTION", "optionsMenu", "CONTROL_SCHEME_RELATIVE", "shipCanUseOars", "currentPlayerEffectiveShipStats", "playerSailControl", "cyclePlayerSails"] },
   "politics-fix": { file: "politicsFix.js", required: ["gameState", "weatherClockMinutes", "saveVoyageNow", "buildPoliticsView", "recordHistory", "freezeEvent", "conveneImperialElection", "IMPERIAL_ELECTION_OFFICE_EMPEROR", "SUCCESSION_ELECTION_CANDIDATE_IDS", "IMPERIAL_SUCCESSION_ELECTION_DELAY_DAYS"] },
+  "river-pilot": { file: "riverPilot.js", required: ["inputCommandForShip", "ship", "localLayout", "chart", "camera", "pointerSteeringInputVector", "currentPlayerSteeringIntent",
+    "playerHasCombatEngagement", "vectorLength2", "SHIP_MIN_SLIDE_SPEED_RAD", "SHIP_ROWING_MODE_IDLE", "shipNavigabilityAtLocalPoint", "cameraSpaceHeadingForShip",
+    "tangentToScreenDirection", "screenDirectionToTangent", "riverGatewayDirectionAtLocalPoint", "riverCenterlineInfosAtLocalPoint", "PIXELS_PER_RADIAN", "anchored", "gameState", "SHIP_SAIL_SETTING", "lastFrameMs", "localNavigationKindAtPoint"] },
   "captain-redraw": { file: "captainRedraw.js", required: ["finishCaptainRedraw", "captainRedraw", "newVoyageCaptainChoices", "newVoyageCaptainDeck", "newVoyageStartPorts", "npcFleetOriginWeightsForPorts",
     "createCaptainCandidateDeck", "randomPlayerCharacterIdentitySeed", "generatePlayerStartingProfile", "characterPortraitManifest", "prepareCaptainRedraw", "rootSession", "startingShipSlugForCaptainChoice",
     "shipLabelForSlug", "FUSTA_SLUG", "JAPANESE_SEKIBUNE_SLUG", "JAPANESE_KOBAYA_SLUG", "JAPANESE_UMI_BUNE_SLUG", "JOSEON_HYEOPSEON_SLUG", "PLAYER_STARTER_SHIPS", "PLAYER_WHALING_STARTER_SHIPS",

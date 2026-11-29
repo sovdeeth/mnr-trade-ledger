@@ -1,6 +1,6 @@
 {
   "name": "mnr-trade-ledger",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "private": true,
   "description": "Trade route ledger mod for Marque & Reprisal",
   "type": "module",
@@ -18,5 +18,6 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/sovdeeth/mnr-trade-ledger.git"
-  }
+  },
+  "workshopItemId": "3846118418"
 }

@@ -73,7 +73,9 @@ node build.mjs --check    # check whether a new game build is compatible
 
 ## Extras (not part of the Trade Ledger)
 
-Three small, separate changes live in `extras/`. They're left out unless you ask for them, for example `node build.mjs --patch --with=sail-keys,politics-fix,captain-redraw`.
+Four small, separate changes live in `extras/`. They're left out unless you ask for them, for example `node build.mjs --patch --with=sail-keys,politics-fix,captain-redraw,river-pilot`.
+
+- **river-pilot**: on a river, the helm follows the channel by itself, looking a little way down it so each bend starts early. You still give the way on (hold forward to haul, or set sail); it only steers. Turn by hand to take over, and when you let go it follows whichever channel the bow points along, which is how you choose a fork. It lets go at a dead end, at sea, at anchor and in a fight.
 
 - **captain-redraw**: the Redraw button for new voyages no longer runs out, and dropdowns above the cards filter the redraw by start area, ship, skill and whether the captain is a woman or a man. The confirmation box still says you have one redraw; ignore it. Some combinations can't happen (such as a brigantine in East Asia), and then that draw ignores the filter.
 - **sail-keys**: with relative controls, W sets more sail and S less, one step at a time. On ships with oars, and with absolute controls, W and S keep their usual jobs.
@@ -81,15 +83,14 @@ Three small, separate changes live in `extras/`. They're left out unless you ask
 
 ## Publishing to the Steam Workshop
 
-The mod kit's own publisher only runs from the developer's copy of the game, so `publish.mjs` does the same job with the Steam library the game ships with. Steam must be running and signed in to the account that will own the item. The title and description come from `workshop-listing.txt`, and the preview image from `workshop-preview.png` (under 1 MB).
+The mod kit's own publisher only runs from the developer's copy of the game, so `publish.mjs` does the same job with the Steam library the game ships with. Steam must be running and signed in to the account that will own the item. The title, description and preview image are edited on the item's Steam page, so an upload only replaces the mod itself. To replace them from a file instead, add `--listing=<file>` (its `[h1]` line is the title, the rest the description) or `--preview=<image under 1 MB>`.
 
 ```
-node publish.mjs --create                             # first upload: a new private item; note its ID
-node publish.mjs --item=<ID> --note="What changed"    # later versions
-node publish.mjs --item=<ID> --visibility=public      # when it's ready to show
+node publish.mjs --note="What changed"               # upload a new version
+node publish.mjs --visibility=public                  # when it's ready to show
 ```
 
-It builds a clean pack each time, with just the Trade Ledger. Bump `version` in `package.json` before each new release.
+The mod is [Workshop item 3846118418](https://steamcommunity.com/sharedfiles/filedetails/?id=3846118418), saved as `workshopItemId` in `package.json`, and uploads go there by default. (`--create` makes a new item, for a fork of your own.) It builds a clean pack each time, with just the Trade Ledger. Bump `version` in `package.json` before each new release.
 
 ## Under the hood
 

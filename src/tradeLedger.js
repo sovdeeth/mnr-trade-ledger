@@ -1636,8 +1636,7 @@ ${cheap.length ? `<span>Sells cheaply: ${esc(listWords(cheap.slice(0, 4)))}.</sp
     // widen the market header's trade-help button so "News" fits (the game sizes it for "?")
     try {
       MARKET_HELP_BUTTON_WIDTH = 40;
-      MARKET_UTILITY_SPAN = MARKET_PRICE_BUTTON_WIDTH + MARKET_HELP_BUTTON_WIDTH + MARKET_HEADER_GAP * 2;
-      MARKET_HEADER_WIDTH = MARKET_MODE_SWITCH_WIDTH + MARKET_UTILITY_SPAN;
+      MARKET_UTILITY_SPAN = MARKET_PRICE_BUTTON_WIDTH + MARKET_HELP_BUTTON_WIDTH + MARKET_HEADER_GAP * 2;   // the game adds it to the switch's width
     } catch (e) { warn("market header width", e); }
     marketModeOptions = function () {
       const options = origModes.apply(this, arguments);
